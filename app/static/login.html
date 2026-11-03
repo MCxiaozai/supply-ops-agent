@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>登录 · 供货业务 Agent</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6fa;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.card{width:min(420px,100%);padding:30px;border:1px solid #e7eaf0;border-radius:16px;background:white;box-shadow:0 16px 45px #19274812}.brand{font-size:11px;font-weight:700;letter-spacing:1.3px;color:#71809a}.card h1{margin:8px 0 6px;font-size:23px}.sub{margin:0 0 22px;color:#7a8497;font-size:12px;line-height:1.7}.form{display:grid;gap:14px}.form[hidden]{display:none}label{display:grid;gap:6px;color:#5d687c;font-size:11px;font-weight:600}input{height:41px;width:100%;padding:0 11px;border:1px solid #dfe3eb;border-radius:8px;font:inherit;font-size:13px;outline:none}input:focus{border-color:#7e98ee;box-shadow:0 0 0 3px #3f67e812}.button{height:41px;border:0;border-radius:8px;background:#3f67e8;color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.button:hover{background:#3159d4}.hint{margin:15px 0 0;color:#929baa;font-size:10px;line-height:1.7}.error{min-height:17px;color:#ba4545;font-size:11px}.token-block{display:grid;gap:6px;padding:11px;border-radius:9px;background:#f7f8fb}.token-block small{color:#8a94a4;font-size:10px;line-height:1.6}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">SUPPLY OPERATIONS</div>
+    <h1 id="heading">登录供货业务 Agent</h1>
+    <p id="description" class="sub">使用已创建的系统账号继续。</p>
+    <form id="login-form" class="form">
+      <label>账号<input id="username" required autocomplete="username"></label>
+      <label>密码<input id="password" type="password" required autocomplete="current-password"></label>
+      <div id="login-error" class="error" role="alert"></div>
+      <button class="button" type="submit">登录</button>
+    </form>
+    <form id="setup-form" class="form" hidden>
+      <label>管理员令牌<input id="admin-token" type="password" required autocomplete="off"></label>
+      <div class="token-block"><small>首次初始化需要项目 `.env` 中配置的 `SUPPLY_ADMIN_TOKEN`。此令牌只用于创建首个管理员。</small></div>
+      <label>管理员账号<input id="setup-username" required minlength="3" maxlength="80" pattern="[A-Za-z0-9_.@-]+" autocomplete="username"></label>
+      <label>显示名称<input id="setup-name" required maxlength="100"></label>
+      <label>登录密码<input id="setup-password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+      <div id="setup-error" class="error" role="alert"></div>
+      <button class="button" type="submit">创建管理员并登录</button>
+    </form>
+    <p class="hint">账号密码由管理员在用户管理页面创建。首次使用时，请先完成管理员初始化。</p>
+  </main>
+  <script src="/ui/login.js" defer></script>
+</body>
+</html>

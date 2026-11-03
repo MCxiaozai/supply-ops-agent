@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>个人设置与通知订阅 · 供货数据台</title>
+  <script src="/ui/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/ui/style.css?v=7">
+  <style>
+    .subscription-shell{width:min(900px,calc(100% - 36px));margin:0 auto;padding:30px 0 54px}.subscription-top{display:flex;align-items:center;gap:12px;min-height:72px;margin-bottom:24px;border-bottom:1px solid var(--line)}.subscription-top h1{margin:0;font-size:21px}.subscription-top p{margin:5px 0 0;color:var(--muted);font-size:12px}.subscription-top .spacer{flex:1}.subscription-top a{color:var(--blue);text-decoration:none;font-size:12px;white-space:nowrap}.subscription-card{margin-bottom:15px;padding:20px 22px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:var(--shadow)}.subscription-card h2{margin:0;font-size:15px}.subscription-card>p{margin:7px 0 15px;color:var(--muted);font-size:12px;line-height:1.7}.subscription-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subscription-option{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 90%,var(--blue-soft));cursor:pointer}.subscription-option input{width:16px;height:16px;margin:0;accent-color:var(--blue)}.subscription-option strong{display:block;color:var(--ink);font-size:12px}.subscription-option small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.subscription-notice{min-height:20px;margin:10px 0;color:var(--muted);font-size:12px}.subscription-actions{display:flex;justify-content:flex-end;gap:10px}.subscription-save{border:0;border-radius:9px;padding:10px 18px;background:var(--blue);color:#fff;font-size:12px;font-weight:650;cursor:pointer}.subscription-save:disabled{opacity:.6;cursor:wait}.subscription-muted{color:var(--muted);font-size:11px}.subscription-binding-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.subscription-binding-row .subscription-save{flex:none}.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.profile-field{display:grid;gap:6px;color:var(--muted);font-size:11px}.profile-field input{width:100%;min-height:40px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px}.profile-field input:focus{outline:2px solid color-mix(in srgb,var(--blue) 28%,transparent);border-color:var(--blue)}.profile-actions{display:flex;justify-content:flex-end;margin-top:14px}.profile-footnote{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.6}@media(max-width:600px){.subscription-shell{width:min(100% - 24px,900px);padding-top:12px}.subscription-card{padding:16px}.subscription-options,.profile-fields{grid-template-columns:1fr}.subscription-top h1{font-size:18px}.subscription-binding-row{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="subscription-shell">
+    <header class="subscription-top">
+      <div><h1>个人设置与通知订阅</h1><p>绑定个人邮箱登录状态，并管理你自己的日报、周报和业务提醒</p></div>
+      <span class="spacer"></span>
+      <a href="/ui/" onclick="this.href='/ui/?_='+Date.now()">返回业务数据台 ↗</a>
+      <a href="/agent">业务 Agent ↗</a>
+      <div id="auth-actions" class="auth-actions" aria-label="账号操作"></div>
+    </header>
+    <section class="subscription-card" aria-labelledby="profile-title">
+      <h2 id="profile-title">个人资料</h2>
+      <p>修改自己的显示名称、邮箱和企业微信 ID。账号角色、权限和 Bot 使用资格由管理员维护。</p>
+      <form id="profile-form">
+        <div class="profile-fields">
+          <label class="profile-field">登录账号<input id="profile-username" type="text" readonly></label>
+          <label class="profile-field">显示名称<input id="profile-display-name" type="text" maxlength="100" required></label>
+          <label class="profile-field">邮箱<input id="profile-email" type="email" maxlength="254" autocomplete="email"></label>
+          <label class="profile-field">企业微信 ID<input id="profile-wechat-id" type="text" maxlength="120" autocomplete="off"></label>
+        </div>
+        <p class="profile-footnote">修改邮箱后需要重新绑定个人邮箱登录状态。修改企业微信 ID 不会自动开通 Bot 权限。</p>
+        <div class="profile-actions"><button id="save-profile" class="subscription-save" type="submit">保存个人资料</button></div>
+      </form>
+      <div id="profile-notice" class="subscription-notice" role="status" aria-live="polite"></div>
+    </section>
+    <section class="subscription-card" aria-labelledby="personal-email-title">
+      <h2 id="personal-email-title">个人邮箱绑定</h2>
+      <p id="personal-email-hint">绑定后，个人邮箱发信会复用已登录的邮箱会话。密码只在邮箱登录页面输入，不会保存到本系统。</p>
+      <div class="subscription-binding-row">
+        <span id="personal-email-status" class="subscription-muted">正在读取邮箱绑定状态…</span>
+        <button id="bind-email-button" class="subscription-save" type="button">绑定邮箱</button>
+      </div>
+    </section>
+    <section class="subscription-card" aria-labelledby="wechat-title">
+      <h2 id="wechat-title">企业微信 Bot</h2>
+      <p id="wechat-hint">选择希望通过企业微信 Bot 接收的信息。</p>
+      <div class="subscription-options" id="wechat-options"></div>
+    </section>
+    <section class="subscription-card" aria-labelledby="email-title">
+      <h2 id="email-title">邮箱</h2>
+      <p id="email-hint">选择希望通过邮箱接收的信息。</p>
+      <div class="subscription-options" id="email-options"></div>
+    </section>
+    <div id="subscription-notice" class="subscription-notice" role="status" aria-live="polite"></div>
+    <div class="subscription-actions"><button id="save-subscriptions" class="subscription-save" type="button">保存订阅设置</button></div>
+  </main>
+  <script src="/ui/auth.js?v=12" defer></script>
+  <script src="/ui/subscriptions.js?v=5" defer></script>
+</body>
+</html>
+

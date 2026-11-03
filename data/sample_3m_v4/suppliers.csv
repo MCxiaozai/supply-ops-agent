@@ -1,0 +1,9 @@
+﻿id,supplier_code,name,contact_name,contact_email,contact_phone,country,supplier_type,notes,created_at
+33,DEMO-JD-STORE,京东演示内存旗舰店,李经理,demo.demo-jd-store@example.com,13800000101,中国,retailer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+34,DEMO-TB-STORE,淘宝演示电脑配件店,王经理,demo.demo-tb-store@example.com,13800000102,中国,retailer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+35,DEMO-JD-OFFICIAL,演示存储官方旗舰店,赵经理,demo.demo-jd-official@example.com,13800000103,中国,retailer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+36,DEMO-IMPORTER-01,演示华南进口商,陈经理,demo.demo-importer-01@example.com,13800000104,中国香港,importer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+37,DEMO-IMPORTER-02,演示华东内存供应商,周经理,demo.demo-importer-02@example.com,13800000105,中国,importer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+38,DEMO-IMPORTER-03,演示深圳存储批发商,吴经理,demo.demo-importer-03@example.com,13800000106,中国,supplier,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+39,DEMO-IMPORTER-04,演示北方元件贸易商,郑经理,demo.demo-importer-04@example.com,13800000107,中国,supplier,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00
+40,DEMO-MAKER-01,演示存储制造厂,孙经理,demo.demo-maker-01@example.com,13800000108,中国,manufacturer,演示数据：虚拟供应商，仅用于功能测试。,2026-07-09 09:00:00

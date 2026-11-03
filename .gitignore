@@ -1,0 +1,28 @@
+# Python 虚拟环境和缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+tmp/
+
+# 本机配置和密钥
+.env
+!.env.example
+
+# 本机数据库及 SQLite 临时文件
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/rpa_mail/
+
+# 本机运行日志与调试产物
+*.log
+/log/
+/data/generated/
+
+data/*.db*
+data/*.sqlite*
+/user.log
+

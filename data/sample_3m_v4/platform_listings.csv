@@ -1,0 +1,42 @@
+﻿id,supplier_id,product_id,platform_code,platform_product_id,seller_sku,title,specification_text,listing_url,listing_status,last_seen_at,created_at,updated_at
+166,35,65,jd,JD101105,DEMO-RAM-001-JD1,演示用 16GB DDR4-3200 UDIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-001-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+167,33,65,jd,JD101106,DEMO-RAM-001-JD2,演示用 16GB DDR4-3200 UDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-001-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+168,34,65,taobao,TB101107,DEMO-RAM-001-TAOBAO3,演示用 16GB DDR4-3200 UDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-001-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+169,34,66,taobao,TB101122,DEMO-RAM-002-TAOBAO1,演示用 16GB DDR5-5600 UDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-002-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+170,33,66,jd,JD101123,DEMO-RAM-002-JD2,演示用 16GB DDR5-5600 UDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-002-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+171,35,66,jd,JD101124,DEMO-RAM-002-JD3,演示用 16GB DDR5-5600 UDIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-002-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+172,35,67,jd,JD101139,DEMO-RAM-003-JD1,演示用 32GB DDR5-5600 套条（2x16GB）（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-003-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+173,33,67,jd,JD101140,DEMO-RAM-003-JD2,演示用 32GB DDR5-5600 套条（2x16GB）（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-003-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+174,33,68,jd,JD101156,DEMO-RAM-004-JD1,演示用 8GB DDR4-2666 UDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-004-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+175,35,68,jd,JD101157,DEMO-RAM-004-JD2,演示用 8GB DDR4-2666 UDIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-004-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+176,34,68,taobao,TB101158,DEMO-RAM-004-TAOBAO3,演示用 8GB DDR4-2666 UDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-004-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+177,33,69,jd,JD101173,DEMO-RAM-005-JD1,演示用 32GB DDR4-3200 UDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-005-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+178,34,69,taobao,TB101174,DEMO-RAM-005-TAOBAO2,演示用 32GB DDR4-3200 UDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-005-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+179,34,70,taobao,TB101190,DEMO-RAM-006-TAOBAO1,演示用 16GB DDR5-6000 UDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-006-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+180,35,70,jd,JD101191,DEMO-RAM-006-JD2,演示用 16GB DDR5-6000 UDIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-006-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+181,33,70,jd,JD101192,DEMO-RAM-006-JD3,演示用 16GB DDR5-6000 UDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-006-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+182,35,71,jd,JD101207,DEMO-RAM-007-JD1,演示用 32GB DDR5-6000 套条（2x16GB）（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-007-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+183,34,71,taobao,TB101208,DEMO-RAM-007-TAOBAO2,演示用 32GB DDR5-6000 套条（2x16GB）（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-007-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+184,33,72,jd,JD101224,DEMO-RAM-008-JD1,演示用 64GB DDR5-5600 套条（2x32GB）（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-008-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+185,35,72,jd,JD101225,DEMO-RAM-008-JD2,演示用 64GB DDR5-5600 套条（2x32GB）（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-008-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+186,35,73,jd,JD101241,DEMO-RAM-009-JD1,演示用 16GB DDR4-3200 SO-DIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-009-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+187,33,73,jd,JD101242,DEMO-RAM-009-JD2,演示用 16GB DDR4-3200 SO-DIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-009-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+188,34,73,taobao,TB101243,DEMO-RAM-009-TAOBAO3,演示用 16GB DDR4-3200 SO-DIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-009-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+189,33,74,jd,JD101258,DEMO-RAM-010-JD1,演示用 32GB DDR5-5600 SO-DIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-010-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+190,34,74,taobao,TB101259,DEMO-RAM-010-TAOBAO2,演示用 32GB DDR5-5600 SO-DIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-010-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+191,35,74,jd,JD101260,DEMO-RAM-010-JD3,演示用 32GB DDR5-5600 SO-DIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-010-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+192,33,75,jd,JD101275,DEMO-RAM-011-JD1,演示用 32GB DDR4-3200 ECC RDIMM（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-011-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+193,35,75,jd,JD101276,DEMO-RAM-011-JD2,演示用 32GB DDR4-3200 ECC RDIMM（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-011-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+194,34,75,taobao,TB101277,DEMO-RAM-011-TAOBAO3,演示用 32GB DDR4-3200 ECC RDIMM（淘宝演示电脑配件店）,内存条 / 演示规格,https://demo.example.com/taobao/demo-ram-011-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+195,35,76,jd,JD101292,DEMO-RAM-012-JD1,演示用 48GB DDR5-5600 套条（2x24GB）（演示存储官方旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-012-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+196,33,76,jd,JD101293,DEMO-RAM-012-JD2,演示用 48GB DDR5-5600 套条（2x24GB）（京东演示内存旗舰店）,内存条 / 演示规格,https://demo.example.com/jd/demo-ram-012-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+197,34,77,taobao,TB101309,DEMO-SSD-001-TAOBAO1,演示用 1TB NVMe PCIe4.0 固态硬盘（淘宝演示电脑配件店）,固态硬盘 / 演示规格,https://demo.example.com/taobao/demo-ssd-001-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+198,33,77,jd,JD101310,DEMO-SSD-001-JD2,演示用 1TB NVMe PCIe4.0 固态硬盘（京东演示内存旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-001-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+199,34,78,taobao,TB101326,DEMO-SSD-002-TAOBAO1,演示用 2TB NVMe PCIe4.0 固态硬盘（淘宝演示电脑配件店）,固态硬盘 / 演示规格,https://demo.example.com/taobao/demo-ssd-002-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+200,33,78,jd,JD101327,DEMO-SSD-002-JD2,演示用 2TB NVMe PCIe4.0 固态硬盘（京东演示内存旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-002-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+201,33,79,jd,JD101343,DEMO-SSD-003-JD1,演示用 512GB SATA 2.5 英寸固态硬盘（京东演示内存旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-003-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+202,34,79,taobao,TB101344,DEMO-SSD-003-TAOBAO2,演示用 512GB SATA 2.5 英寸固态硬盘（淘宝演示电脑配件店）,固态硬盘 / 演示规格,https://demo.example.com/taobao/demo-ssd-003-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+203,35,79,jd,JD101345,DEMO-SSD-003-JD3,演示用 512GB SATA 2.5 英寸固态硬盘（演示存储官方旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-003-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+204,35,80,jd,JD101360,DEMO-SSD-004-JD1,演示用 4TB NVMe PCIe4.0 固态硬盘（演示存储官方旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-004-1,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+205,33,80,jd,JD101361,DEMO-SSD-004-JD2,演示用 4TB NVMe PCIe4.0 固态硬盘（京东演示内存旗舰店）,固态硬盘 / 演示规格,https://demo.example.com/jd/demo-ssd-004-2,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00
+206,34,80,taobao,TB101362,DEMO-SSD-004-TAOBAO3,演示用 4TB NVMe PCIe4.0 固态硬盘（淘宝演示电脑配件店）,固态硬盘 / 演示规格,https://demo.example.com/taobao/demo-ssd-004-3,active,2026-10-21 12:00:00,2026-07-14 11:00:00,2026-10-21 12:00:00

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>潜在客户 · 供货数据台</title>
+  <script src="/ui/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/ui/style.css?v=8">
+  <style>
+    .contacts-shell{width:min(1320px,calc(100% - 40px));min-height:100vh;margin:0 auto;padding:30px 0 56px;color:var(--ink)}
+    .contacts-head{display:flex;align-items:center;gap:16px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .contacts-head h1{margin:5px 0;font-size:23px}.contacts-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.contacts-head .spacer{flex:1}
+    .contacts-head a{color:var(--blue);font-size:12px;text-decoration:none;white-space:nowrap}
+    .contacts-toolbar{display:flex;align-items:end;gap:10px;margin-bottom:14px;padding:15px}
+    .contacts-toolbar label{flex:1;min-width:160px}.contacts-toolbar .filter-state{max-width:180px}
+    .contacts-toolbar input,.contacts-toolbar select{height:39px;font-size:12px}
+    .contacts-panel{padding:0;overflow:hidden}.contacts-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line)}
+    .contacts-panel-head h2{margin:0;font-size:14px}.contacts-panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+    .contacts-table-wrap{width:100%;overflow:auto;max-height:calc(100vh - 310px)}
+    .contacts-table{width:100%;min-width:850px;border-collapse:collapse;font-size:12px;white-space:nowrap}
+    .contacts-table th,.contacts-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+    .contacts-table th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-size:11px;font-weight:650;z-index:1}
+    .contacts-table td{color:var(--ink)}.contacts-table tr:last-child td{border-bottom:0}
+    .contact-name strong,.contact-name small{display:block}.contact-name small{margin-top:4px;color:var(--muted);font-size:10px}
+    .email-value{color:var(--muted)}.subscription-tags{display:flex;gap:5px;flex-wrap:wrap;min-width:130px;white-space:normal}
+    .subscription-tag,.state-tag{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:99px;background:var(--blue-soft);color:var(--blue);font-size:10px;white-space:nowrap}
+    .state-tag.inactive{background:color-mix(in srgb,var(--panel) 85%,#d64545);border-color:color-mix(in srgb,var(--line) 60%,#d64545);color:#b33d46}
+    .contact-actions{display:flex;gap:6px}.button-small{padding:6px 10px;font-size:11px}
+    .contacts-empty{padding:46px 15px;text-align:center;color:var(--muted);font-size:12px}
+    .contacts-notice{min-height:23px;margin:11px 2px;color:var(--muted);font-size:12px}.contacts-notice.error{color:#c33f49}
+    .contact-dialog{width:min(720px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px #1b294033}
+    .contact-dialog::backdrop{background:#17203366;backdrop-filter:blur(3px)}.contact-dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 30px)}
+    .contact-dialog-head,.contact-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 21px;border-bottom:1px solid var(--line)}
+    .contact-dialog-head h2{margin:0;font-size:17px}.contact-dialog-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+    .contact-dialog-body{display:grid;grid-template-columns:1fr 1fr;gap:13px;min-height:0;overflow:auto;padding:19px 21px}
+    .contact-dialog-body label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+    .contact-dialog-body input,.contact-dialog-body textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:12px;padding:10px 11px;outline:none}
+    .contact-dialog-body input{height:39px}.contact-dialog-body textarea{min-height:78px;resize:vertical}
+    .contact-dialog-body input:focus,.contact-dialog-body textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 12%,transparent)}
+    .contact-dialog-body .wide{grid-column:1/-1}.subscription-section{grid-column:1/-1;padding:13px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 88%,var(--blue-soft))}
+    .subscription-section h3{margin:0 0 5px;font-size:12px}.subscription-section p{margin:0 0 10px;color:var(--muted);font-size:10px;line-height:1.6}
+    .subscription-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.subscription-choice{display:flex!important;align-items:center;gap:7px!important;min-height:38px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)!important}
+    .subscription-choice input,.active-choice input{width:15px;height:15px;margin:0;accent-color:var(--blue)}.active-choice{display:flex!important;align-items:center;gap:8px!important;min-height:39px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+    .contact-dialog-foot{justify-content:flex-end;border-top:1px solid var(--line);border-bottom:0}.contact-dialog-foot .button{min-width:86px}
+    :root[data-theme="dark"] .contacts-table th{background:#1c2534}
+    @media(max-width:760px){.contacts-shell{width:calc(100% - 24px);padding-top:17px}.contacts-head{align-items:flex-start;flex-wrap:wrap}.contacts-head .spacer{display:none}.contacts-head a{margin-left:auto}.contacts-toolbar{align-items:stretch;flex-wrap:wrap}.contacts-toolbar label{flex-basis:100%}.contacts-toolbar .filter-state{flex:1;max-width:none}.contacts-toolbar>.button{flex:1}.contact-dialog-body{grid-template-columns:1fr}.contact-dialog-body .wide,.subscription-section{grid-column:auto}.subscription-options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="contacts-shell">
+    <header class="contacts-head">
+      <div><div class="eyebrow">CONTACT DIRECTORY</div><h1>潜在客户</h1><p>维护客户联系资料和邮件订阅状态。推广邮件查询只会匹配已订阅推广或新闻通讯的联系人。</p></div>
+      <span class="spacer"></span>
+      <a href="/ui/">返回业务数据台 ↗</a>
+      <a href="/agent">业务 Agent ↗</a>
+    </header>
+    <form class="panel contacts-toolbar" id="contacts-search">
+      <label>搜索联系人<input id="search-query" type="search" maxlength="100" placeholder="姓名、公司、邮箱或联系方式"></label>
+      <label class="filter-state">档案状态<select id="search-state"><option value="true">启用中</option><option value="false">已停用</option><option value="all">全部</option></select></label>
+      <button class="button button-quiet" type="submit">搜索</button>
+      <button class="button button-primary" id="add-contact" type="button">新增潜在客户</button>
+    </form>
+    <section class="panel contacts-panel">
+      <div class="contacts-panel-head"><div><h2>联系人档案</h2><p id="contacts-count">正在读取…</p></div><button class="button button-quiet" id="refresh-contacts" type="button">刷新</button></div>
+      <div id="contacts-table" class="contacts-table-wrap"><div class="contacts-empty">正在读取潜在客户…</div></div>
+    </section>
+    <div id="contacts-notice" class="contacts-notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
+    <form id="contact-form">
+      <header class="contact-dialog-head"><div><h2 id="dialog-title">新增潜在客户</h2><p>潜在客户与系统登录账号分开保存；订阅默认关闭。</p></div><button class="button button-quiet button-small" id="close-dialog" type="button">关闭</button></header>
+      <div class="contact-dialog-body">
+        <label>联系人姓名 *<input name="display_name" required maxlength="100" placeholder="联系人姓名"></label>
+        <label>公司<input name="company" maxlength="200" placeholder="公司名称"></label>
+        <label>邮箱<input name="email" type="email" maxlength="254" placeholder="name@example.com"></label>
+        <label>电话<input name="phone" maxlength="80" placeholder="联系电话"></label>
+        <label>微信 ID<input name="wechat_id" maxlength="120" placeholder="可选"></label>
+        <label>来源<input name="source" maxlength="120" placeholder="例如：展会、客户推荐"></label>
+        <label class="wide">备注<textarea name="notes" maxlength="2000" placeholder="联系人背景、沟通偏好等"></textarea></label>
+        <label class="active-choice wide"><input name="is_active" type="checkbox" checked>启用此联系人</label>
+        <section class="subscription-section">
+          <h3>邮件订阅</h3>
+          <p>只记录邮件渠道。启用订阅前需填写邮箱；建议填写同意来源，方便后续核对。</p>
+          <div class="subscription-options" id="subscription-options"></div>
+        </section>
+        <label class="wide">订阅同意来源<input name="consent_source" maxlength="200" placeholder="例如：2026-10-28 客户主动同意接收邮件"></label>
+      </div>
+      <footer class="contact-dialog-foot"><button class="button button-quiet" id="cancel-dialog" type="button">取消</button><button class="button button-primary" id="save-contact" type="submit">保存联系人</button></footer>
+    </form>
+  </dialog>
+  <script src="/ui/potential-contacts.js?v=1" defer></script>
+</body>
+</html>

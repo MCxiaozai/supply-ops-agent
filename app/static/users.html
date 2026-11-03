@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 供货数据台</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <style>
+    .users-shell{max-width:1440px;margin:0 auto;padding:32px}.users-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.users-head h1{margin:5px 0;font-size:24px}.users-head p{margin:0;color:#7a8497;font-size:13px}.users-grid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:18px;align-items:start}.user-form{display:grid;gap:13px}.users-table{overflow:auto}.users-table table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.users-table th,.users-table td{text-align:left;padding:12px;border-bottom:1px solid #e7eaf0}.users-table th{color:#7a8497;font-weight:600}.users-table td{color:#344057}.user-actions{display:flex;gap:6px}.button-small{padding:6px 9px}.role-tag{display:inline-block;padding:4px 8px;background:#edf1ff;color:#3159d4;border-radius:99px;font-size:10px}.role-external{background:#fff5e7;color:#b2731e}.inactive{color:#bb5151}.user-notice{font-size:11px;line-height:1.7;color:#7a8497}.user-toolbar{display:flex;align-items:center;gap:10px}.token-input{width:210px}.back-link{color:#3f67e8;text-decoration:none;font-size:12px}.user-dialog{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;overflow:hidden;border:1px solid #e4e8f0;border-radius:18px;box-shadow:0 24px 80px #1b294033}.user-dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 34px)}.user-dialog::backdrop{background:#17203366;backdrop-filter:blur(3px)}.dialog-head,.dialog-foot{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #e9edf3}.dialog-head h2{margin:0;font-size:18px}.dialog-head p{margin:5px 0 0;color:#7a8497;font-size:12px}.dialog-body{display:grid;flex:1 1 auto;gap:14px;min-height:0;overflow-y:auto;padding:20px 22px}.dialog-body label{display:grid;gap:7px;color:#66748a;font-size:12px}.dialog-body input,.dialog-body select,.dialog-body textarea{width:100%;padding:10px 12px;border:1px solid #d8deea;border-radius:10px;font:inherit;color:#263248;background:#fff}.dialog-body select{height:44px;padding:0 12px;line-height:1.5;vertical-align:middle}.dialog-body textarea{min-height:84px;resize:vertical}.dialog-foot{justify-content:flex-end;gap:9px;border-top:1px solid #e9edf3;border-bottom:0}.dialog-account{display:inline-flex;margin-top:10px;padding:5px 9px;background:#f3f5f9;border-radius:7px;color:#59677d;font-size:12px}.permission-panel{display:grid;gap:10px;padding:13px;border:1px solid #e6eaf1;border-radius:12px;background:#fafbfe}.permission-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.permission-head strong{color:#344057;font-size:13px}.permission-inherit{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:8px!important}.permission-inherit input,.permission-check input{width:auto!important;accent-color:#3567e8}.permission-note{margin:0;color:#8590a2;font-size:11px;line-height:1.6}.permission-grid{display:grid;gap:5px}.permission-row{display:grid;grid-template-columns:minmax(150px,1fr) 72px 72px;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;background:#fff;font-size:12px}.permission-row>span{color:#4d5b70}.permission-check{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:6px!important;color:#68758a!important}.permission-row.is-disabled{opacity:.48}@media(max-width:850px){.users-shell{padding:18px}.users-grid{grid-template-columns:1fr}.users-head{align-items:flex-start;gap:10px;flex-direction:column}.user-toolbar{width:100%;flex-wrap:wrap}.token-input{flex:1}.permission-row{grid-template-columns:minmax(110px,1fr) 60px 60px;gap:4px}}
+    .subscription-panel{display:grid;gap:9px;padding:13px;border:1px solid #e6eaf1;border-radius:12px;background:#fafbfe}.subscription-panel>strong{font-size:13px;color:#344057}.subscription-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.subscription-check,.bot-access-check{display:flex!important;align-items:center;gap:7px!important;padding:8px 10px;border-radius:8px;background:#fff}.subscription-check input,.bot-access-check input{width:auto!important;height:15px;accent-color:#3567e8}.bot-access-check{border:1px solid #e6eaf1;background:#fafbfe}.@media(max-width:850px){.subscription-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="users-shell">
+    <header class="users-head">
+      <div><div class="eyebrow">ACCOUNT DIRECTORY</div><h1>用户管理</h1><p>维护内部用户和外部用户档案、角色与初始密码。</p></div>
+      <div class="user-toolbar"><a class="back-link" href="/ui/">返回业务数据台 ↗</a></div>
+    </header>
+    <div id="notice" class="toast" role="status" aria-live="polite"></div>
+    <div class="users-grid">
+      <form class="panel user-form" id="create-form">
+        <div class="panel-heading"><div><h3>新增用户</h3><p>密码只保存为加盐哈希</p></div></div>
+        <label>登录账号 *<input name="username" required minlength="3" maxlength="80" pattern="[A-Za-z0-9_.@-]+" placeholder="例如：zhangsan"></label>
+        <label>初始密码 *<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <label>显示名称 *<input name="display_name" required maxlength="100"></label>
+        <label>角色<select name="role"><option value="internal">普通用户</option><option value="admin">管理员</option><option value="external">外部用户</option></select></label>
+        <label>企业微信成员 ID（userid）<input name="wechat_user_id" maxlength="120" placeholder="可稍后绑定"></label>
+        <label class="bot-access-check"><input name="wechat_bot_enabled" type="checkbox">允许此账号使用企业微信 Bot</label>
+        <label>邮箱<input name="email" type="email" maxlength="254"></label>
+        <label>备注<input name="notes" maxlength="1000"></label>
+        <button class="button button-primary" type="submit">创建用户</button>
+        <p class="user-notice">管理员可管理账号。外部用户仅能查看商品档案和商城零售价格。</p>
+      </form>
+      <section class="panel">
+        <div class="panel-heading"><div><h3>用户档案</h3><p id="user-count">正在读取</p></div><button class="button button-quiet" id="refresh-users">刷新</button></div>
+        <div class="users-table" id="users-table"></div>
+      </section>
+    </div>
+  </main>
+  <dialog class="user-dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <header class="dialog-head"><div><h2 id="edit-title">编辑用户资料</h2><p>修改账号的名称、角色和联系信息</p><span class="dialog-account" id="edit-account"></span></div><button class="button button-quiet button-small" type="button" id="close-edit" aria-label="关闭">关闭</button></header>
+      <div class="dialog-body">
+        <label>显示名称<input name="display_name" required maxlength="100"></label>
+        <label>角色<select name="role"><option value="internal">普通用户</option><option value="admin">管理员</option><option value="external">外部用户</option></select></label>
+        <label>企业微信成员 ID（userid）<input name="wechat_user_id" maxlength="120" placeholder="留空表示未绑定"></label>
+        <label class="bot-access-check"><input name="wechat_bot_enabled" type="checkbox">允许此账号使用企业微信 Bot</label>
+        <label>邮箱<input name="email" type="email" maxlength="254" placeholder="留空表示未设置"></label>
+        <label>备注<textarea name="notes" maxlength="1000" placeholder="可填写部门、用途等说明"></textarea></label>
+        <section class="permission-panel" aria-label="用户业务权限">
+          <div class="permission-head"><strong>业务模块权限</strong><label class="permission-inherit"><input id="inherit-permissions" type="checkbox" checked>继承角色默认权限</label></div>
+          <p class="permission-note" id="permission-note">未单独设置时，普通用户默认只读内部业务数据；外部用户默认只读商品档案和商城价格。写入权限包含读取权限。</p>
+          <div class="permission-grid" id="permission-grid"></div>
+        </section>
+        <section class="subscription-panel" aria-label="通知订阅设置">
+          <strong>通知订阅</strong>
+          <p class="permission-note">选择接收渠道和信息类型；实际接收范围还受账号状态、联系方式和业务权限限制。</p>
+          <div class="subscription-grid" id="subscription-grid"></div>
+        </section>
+      </div>
+      <footer class="dialog-foot"><button class="button button-quiet" type="button" id="cancel-edit">取消</button><button class="button button-primary" type="submit">保存修改</button></footer>
+    </form>
+  </dialog>
+  <script src="/ui/users.js?v=5" defer></script>
+</body>
+</html>
