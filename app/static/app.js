@@ -10,9 +10,9 @@ let weeklyReportImageUrl = null;
 let procurementAlertImageUrl = null;
 
 const titles = {
-  overview: "业务总览", products: "商品档案", inventory: "库存与流水",
-  suppliers: "商家档案", listings: "平台商品页面", quotes: "采购报价",
-  "mall-prices": "商城价格", orders: "销售订单", report: "报表预览", scheduler: "定时任务", approvals: "决策审核",
+  overview: "业务总览", products: "自家商品档案", inventory: "库存与流水",
+  merchants: "平台商家档案", suppliers: "供货商档案", listings: "平台商品页面", quotes: "供货商采购报价",
+  "mall-prices": "商城零售价格", orders: "销售订单", report: "业务报表", scheduler: "定时任务", approvals: "决策审核",
 };
 
 const scheduledJobTitles = {
@@ -212,17 +212,26 @@ async function loadInventory() {
 async function loadSuppliers() {
   const data = await request("/suppliers?limit=200");
   activeSuppliers = data.items;
-  document.getElementById("suppliers-count").textContent = `共 ${data.total} 家商家`;
+  // 同一份合作方数据按类型拆分展示，避免平台卖家与供货商混在一起。
+  const platformMerchants = data.items.filter((row) => ["retailer", "importer", "other"].includes(row.supplier_type));
+  const supplyPartners = data.items.filter((row) => ["supplier", "manufacturer"].includes(row.supplier_type));
+  document.getElementById("merchants-count").textContent = `共 ${platformMerchants.length} 家平台商家`;
+  document.getElementById("suppliers-count").textContent = `共 ${supplyPartners.length} 家供货商`;
   document.getElementById("stat-suppliers").textContent = data.total;
-  renderTable("suppliers-table", [
+  const merchantColumns = [
     { key: "supplier_code", label: "商家编码" }, { key: "name", label: "商家名称" },
     { key: "supplier_type", label: "类型", render: (row) => supplierTypeName(row.supplier_type) },
     { key: "country", label: "国家/地区" }, { key: "contact_name", label: "联系人" },
     { key: "contact_email", label: "邮箱" }, { key: "contact_phone", label: "电话" },
-  ], data.items);
-  setSelectOptions("listing-supplier", activeSuppliers, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择商家");
-  setSelectOptions("quote-supplier", activeSuppliers, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择供应商");
-  setSelectOptions("mall-supplier", activeSuppliers, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择商家/店铺");
+  ];
+  renderTable("merchants-table", merchantColumns, platformMerchants);
+  renderTable("suppliers-table", merchantColumns.map((column) => ({
+    ...column,
+    label: column.label.replace("商家", "供货商"),
+  })), supplyPartners);
+  setSelectOptions("listing-supplier", platformMerchants, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择平台商家");
+  setSelectOptions("quote-supplier", supplyPartners, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择供货商");
+  setSelectOptions("mall-supplier", platformMerchants, "id", (row) => `${row.name} · ${row.supplier_code}`, "选择平台商家/店铺");
 }
 
 async function loadListings() {
@@ -1053,6 +1062,23 @@ function bindForm(formId, submitter) {
 }
 
 document.querySelectorAll(".nav-item").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.page)));
+// 保留用户上次展开的导航分组状态，方便侧边栏较长时收起暂不用的内容。
+document.querySelectorAll("[data-nav-group]").forEach((group, index) => {
+  const toggle = group.querySelector(".nav-group-toggle");
+  const items = group.querySelector(".nav-group-items");
+  const storageKey = `supply-nav-group-${index}`;
+  const savedState = localStorage.getItem(storageKey);
+  if (savedState === "collapsed") {
+    items.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    items.hidden = !expanded;
+    localStorage.setItem(storageKey, expanded ? "expanded" : "collapsed");
+  });
+});
 document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.go)));
 document.getElementById("refresh-button").addEventListener("click", loadAll);
 document.getElementById("scheduler-refresh").addEventListener("click", () => loadScheduler().catch((error) => showToast(error.message, true)));
@@ -1222,6 +1248,10 @@ bindForm("product-form", async (form) => {
   for (const field of ["capacity_gb", "speed_mts", "module_count"]) data[field] = optionalNumber(form, field);
   for (const field of ["ecc", "registered"]) data[field] = data[field] === "" ? null : data[field] === "true";
   await request("/products", { method: "POST", body: JSON.stringify(data) });
+});
+
+bindForm("platform-merchant-form", async (form) => {
+  await request("/suppliers", { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
 });
 
 bindForm("supplier-form", async (form) => {

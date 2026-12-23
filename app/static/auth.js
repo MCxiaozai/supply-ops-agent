@@ -11,7 +11,7 @@ window.supplyAuthReady = (async () => {
   const permissions = user.permissions || {};
   const can = (module, action = "read") => Boolean(permissions[module]?.[action] || (action === "read" && permissions[module]?.write));
   if (location.pathname.startsWith("/ui/")) {
-    const pageModules = { products: "products", inventory: "inventory", suppliers: "suppliers", listings: "listings", quotes: "procurement", "mall-prices": "mall_prices", orders: "sales", report: "reports" };
+    const pageModules = { products: "products", inventory: "inventory", merchants: "suppliers", suppliers: "suppliers", listings: "listings", quotes: "procurement", "mall-prices": "mall_prices", orders: "sales", report: "reports" };
     document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
       const module = pageModules[item.dataset.page];
       if (module && !can(module)) item.hidden = true;
@@ -22,7 +22,7 @@ window.supplyAuthReady = (async () => {
       if (module && !can(module)) section.hidden = true;
       if (page === "overview" && !(can("reports") && can("inventory"))) section.hidden = true;
     });
-    const forms = { "product-form": "products", "movement-form": "inventory", "supplier-form": "suppliers", "listing-form": "listings", "quote-form": "procurement", "mall-price-form": "mall_prices", "order-form": "sales" };
+    const forms = { "product-form": "products", "movement-form": "inventory", "platform-merchant-form": "suppliers", "supplier-form": "suppliers", "listing-form": "listings", "quote-form": "procurement", "mall-price-form": "mall_prices", "order-form": "sales" };
     for (const [id, module] of Object.entries(forms)) {
       const form = document.getElementById(id);
       if (form && !can(module, "write")) form.hidden = true;
@@ -45,6 +45,10 @@ window.supplyAuthReady = (async () => {
       approvalsNav.hidden = true;
       approvalsPage.hidden = true;
     }
+    document.querySelectorAll("[data-nav-group]").forEach((group) => {
+      const visibleItems = [...group.querySelectorAll(".nav-item")].some((item) => !item.hidden);
+      group.hidden = !visibleItems;
+    });
     const visiblePages = [...document.querySelectorAll(".nav-item[data-page]")].filter((item) => !item.hidden);
     if (visiblePages.length === 0) {
       const emptyPage = document.getElementById("page-no-permissions");

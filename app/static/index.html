@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>供货业务数据台</title>
   <script src="/ui/theme.js?v=3"></script>
-  <link rel="stylesheet" href="/ui/style.css?v=13">
+  <link rel="stylesheet" href="/ui/style.css?v=14">
 </head>
 <body>
   <div class="shell">
@@ -15,19 +15,35 @@
         <span class="brand-mark">S</span>
         <span><strong>供货数据台</strong><small>本地业务工作区</small></span>
       </a>
-      <div class="nav-caption">工作区</div>
+      <div class="nav-caption">业务导航</div>
       <nav id="navigation" aria-label="主导航">
-        <button class="nav-item active" data-page="overview"><span>◫</span>总览</button>
-        <button class="nav-item" data-page="products"><span>▦</span>商品档案</button>
-        <button class="nav-item" data-page="inventory"><span>▤</span>库存与流水</button>
-        <button class="nav-item" data-page="suppliers"><span>♧</span>商家档案</button>
-        <button class="nav-item" data-page="listings"><span>▣</span>平台商品页面</button>
-        <button class="nav-item" data-page="quotes"><span>¥</span>采购报价</button>
-        <button class="nav-item" data-page="mall-prices"><span>↗</span>商城价格</button>
-        <button class="nav-item" data-page="orders"><span>▧</span>销售订单</button>
-        <button class="nav-item" data-page="report"><span>▥</span>报表预览</button>
-        <button class="nav-item" data-page="scheduler" hidden><span>◷</span>定时任务</button>
-        <button class="nav-item" data-page="approvals" hidden><span>✓</span>决策审核</button>
+        <section class="nav-group" data-nav-group>
+          <button class="nav-group-toggle" type="button" aria-expanded="true"><span class="nav-group-icon">⌂</span><span>自家业务</span><span class="nav-group-chevron">⌄</span></button>
+          <div class="nav-group-items">
+            <button class="nav-item active" data-page="overview"><span>◫</span>业务总览</button>
+            <button class="nav-item" data-page="products"><span>▦</span>自家商品档案</button>
+            <button class="nav-item" data-page="inventory"><span>▤</span>库存与流水</button>
+            <button class="nav-item" data-page="orders"><span>▧</span>销售订单</button>
+            <button class="nav-item" data-page="report"><span>▥</span>业务报表</button>
+            <button class="nav-item" data-page="scheduler" hidden><span>◷</span>定时任务</button>
+            <button class="nav-item" data-page="approvals" hidden><span>✓</span>决策审核</button>
+          </div>
+        </section>
+        <section class="nav-group" data-nav-group>
+          <button class="nav-group-toggle" type="button" aria-expanded="true"><span class="nav-group-icon">▣</span><span>平台商家信息</span><span class="nav-group-chevron">⌄</span></button>
+          <div class="nav-group-items">
+            <button class="nav-item" data-page="merchants"><span>♧</span>平台商家档案</button>
+            <button class="nav-item" data-page="listings"><span>▣</span>平台商品页面</button>
+            <button class="nav-item" data-page="mall-prices"><span>↗</span>商城零售价格</button>
+          </div>
+        </section>
+        <section class="nav-group" data-nav-group>
+          <button class="nav-group-toggle" type="button" aria-expanded="true"><span class="nav-group-icon">⇄</span><span>供货商信息</span><span class="nav-group-chevron">⌄</span></button>
+          <div class="nav-group-items">
+            <button class="nav-item" data-page="suppliers"><span>♧</span>供货商档案</button>
+            <button class="nav-item" data-page="quotes"><span>¥</span>供货商采购报价</button>
+          </div>
+        </section>
       </nav>
       <a class="agent-nav-link" href="/agent"><span>✦</span>业务 Agent</a>
         <a class="agent-nav-link" href="/notification-subscriptions"><span>♧</span>个人设置与通知订阅</a>
@@ -70,7 +86,7 @@
         <div class="stat-grid">
           <article class="stat-card"><span>商品档案</span><strong id="stat-products">—</strong><small>已启用商品</small></article>
           <article class="stat-card"><span>库存记录</span><strong id="stat-inventory">—</strong><small>商品 × 仓库</small></article>
-          <article class="stat-card"><span>商家档案</span><strong id="stat-suppliers">—</strong><small>供应商、零售商等</small></article>
+          <article class="stat-card"><span>合作方档案</span><strong id="stat-suppliers">—</strong><small>平台商家与供货商</small></article>
           <article class="stat-card"><span>平台页面</span><strong id="stat-listings">—</strong><small>已收录页面</small></article>
         </div>
         <div class="content-grid">
@@ -127,21 +143,39 @@
         <div class="panel table-panel spaced-panel"><div class="panel-heading"><div><h3>最近库存流水</h3><p>最多显示最近 100 条</p></div></div><div id="movements-table" class="table-wrap"></div></div>
       </section>
 
-      <section class="page" id="page-suppliers">
-        <div class="section-intro"><div><h2>商家档案</h2><p>区分零售店、进口商等角色；平台商品页面必须归属一个商家。</p></div></div>
+      <section class="page" id="page-merchants">
+        <div class="section-intro"><div><h2>平台商家档案</h2><p>记录在商城或电商平台售卖商品的商家，用于关联平台商品页面和零售价格。</p></div></div>
         <div class="workspace-grid">
-          <form class="panel form-panel" id="supplier-form">
-            <div class="panel-heading"><div><h3>新增商家</h3><p>商家编码需保持唯一</p></div></div>
-            <label>商家编码 *<input name="supplier_code" required placeholder="JD-SELF"></label>
-            <label>商家名称 *<input name="name" required placeholder="京东自营"></label>
-            <label>商家类型<select name="supplier_type"><option value="retailer">零售商</option><option value="importer">进口商</option><option value="supplier">供应商</option><option value="manufacturer">制造商</option><option value="other">其他</option></select></label>
+          <form class="panel form-panel" id="platform-merchant-form">
+            <div class="panel-heading"><div><h3>新增平台商家</h3><p>商家编码需保持唯一</p></div></div>
+            <label>商家编码 *<input name="supplier_code" required placeholder="SHOP-JD-01"></label>
+            <label>商家名称 *<input name="name" required placeholder="平台店铺名称"></label>
+            <label>商家类型<select name="supplier_type"><option value="retailer">零售商 / 店铺</option><option value="importer">进口商</option><option value="other">其他平台商家</option></select></label>
             <div class="field-row"><label>联系人<input name="contact_name"></label><label>国家/地区<input name="country" value="中国"></label></div>
             <label>邮箱<input name="contact_email" type="email"></label>
             <label>电话<input name="contact_phone"></label>
-            <label>备注<input name="notes" placeholder="可填写店铺或供应商说明"></label>
-            <button class="button button-primary" type="submit">保存商家</button>
+            <label>备注<input name="notes" placeholder="可填写店铺或平台信息"></label>
+            <button class="button button-primary" type="submit">保存平台商家</button>
           </form>
-          <div class="panel table-panel"><div class="panel-heading"><div><h3>已有商家</h3><p id="suppliers-count">—</p></div></div><div id="suppliers-table" class="table-wrap"></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>平台商家列表</h3><p id="merchants-count">—</p></div></div><div id="merchants-table" class="table-wrap"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-suppliers">
+        <div class="section-intro"><div><h2>供货商档案</h2><p>记录向自家供货的供应商与制造商；采购报价会关联这里的供货商。</p></div></div>
+        <div class="workspace-grid">
+          <form class="panel form-panel" id="supplier-form">
+            <div class="panel-heading"><div><h3>新增供货商</h3><p>供货商编码需保持唯一</p></div></div>
+            <label>供货商编码 *<input name="supplier_code" required placeholder="SUP-001"></label>
+            <label>供货商名称 *<input name="name" required placeholder="供货企业名称"></label>
+            <label>供货商类型<select name="supplier_type"><option value="supplier">供应商</option><option value="manufacturer">制造商</option></select></label>
+            <div class="field-row"><label>联系人<input name="contact_name"></label><label>国家/地区<input name="country" value="中国"></label></div>
+            <label>邮箱<input name="contact_email" type="email"></label>
+            <label>电话<input name="contact_phone"></label>
+            <label>备注<input name="notes" placeholder="可填写供货或结算说明"></label>
+            <button class="button button-primary" type="submit">保存供货商</button>
+          </form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>供货商列表</h3><p id="suppliers-count">—</p></div></div><div id="suppliers-table" class="table-wrap"></div></div>
         </div>
       </section>
 
@@ -164,11 +198,11 @@
       </section>
 
       <section class="page" id="page-quotes">
-        <div class="section-intro"><div><h2>采购报价</h2><p>记录供应商给出的进货价、起订量和交期，不包含商城零售价。</p></div></div>
+        <div class="section-intro"><div><h2>供货商采购报价</h2><p>记录供货商给出的进货价、起订量和交期，不包含平台商城零售价。</p></div></div>
         <div class="workspace-grid">
           <form class="panel form-panel" id="quote-form">
-            <div class="panel-heading"><div><h3>新增采购报价</h3><p>每次报价都会留存历史快照</p></div></div>
-            <label>供应商 *<select name="supplier_id" id="quote-supplier" required></select></label>
+            <div class="panel-heading"><div><h3>新增供货商报价</h3><p>每次报价都会留存历史快照</p></div></div>
+            <label>供货商 *<select name="supplier_id" id="quote-supplier" required></select></label>
             <label>商品 SKU *<select name="product_sku" id="quote-product" required></select></label>
             <div class="field-row"><label>采购单价 *<input name="price_amount" type="number" min="0.01" step="0.01" required placeholder="例如 620.00"></label><label>币种<input name="currency" value="CNY" maxlength="3" required></label></div>
             <div class="field-row"><label>运费<input name="shipping_amount" type="number" min="0" step="0.01"></label><label>税费<input name="tax_amount" type="number" min="0" step="0.01"></label></div>
@@ -180,12 +214,12 @@
             <label>报价编号/备注<input name="source_reference" placeholder="报价单号或来源说明"></label>
             <button class="button button-primary" type="submit">保存采购报价</button>
           </form>
-          <div class="panel table-panel"><div class="panel-heading"><div><h3>最近采购报价</h3><p id="quotes-count">—</p></div></div><div id="quotes-table" class="table-wrap"></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>最近供货商报价</h3><p id="quotes-count">—</p></div></div><div id="quotes-table" class="table-wrap"></div></div>
         </div>
       </section>
 
       <section class="page" id="page-mall-prices">
-        <div class="section-intro"><div><h2>商城价格</h2><p>记录京东、淘宝等页面的零售价和促销信息，不包含供应商进货价。</p></div></div>
+        <div class="section-intro"><div><h2>商城零售价格</h2><p>记录京东、淘宝等平台商家页面的零售价和促销信息，不包含供货商进货价。</p></div></div>
         <div class="workspace-grid">
           <form class="panel form-panel" id="mall-price-form">
             <div class="panel-heading"><div><h3>新增商城价格</h3><p>建议关联具体平台商品页面</p></div></div>
@@ -245,8 +279,7 @@
     </main>
   </div>
 
-  <script src="/ui/auth.js?v=12" defer></script>
-  <script src="/ui/app.js?v=19" defer></script>
+  <script src="/ui/auth.js?v=13" defer></script>
+  <script src="/ui/app.js?v=20" defer></script>
 </body>
 </html>
-
