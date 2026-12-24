@@ -9,6 +9,7 @@ import json
 import logging
 import math
 import os
+import re
 import tempfile
 import uuid
 from collections import deque
@@ -33,6 +34,33 @@ WS_URL = "wss://openws.work.weixin.qq.com"
 IMAGE_CHUNK_BYTES = 512 * 1024
 IMAGE_MAX_BYTES = 10 * 1024 * 1024
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".gif"}
+
+
+def _analysis_without_image_request(question: str) -> bool:
+    """追问分析时复用会话文字，用户明确要求图片时仍发送图片。"""
+    asks_analysis = re.search(r"分析|解读|解释|原因|建议|怎么看|为什么", question)
+    asks_image = re.search(r"重新发图|再发.*图|发送.*图|发.*图片|生成.*图片|图片版|图表版", question)
+    refers_to_previous = re.search(r"这个图|这张图|该图|上述|刚才|继续|进一步|深入分析一下", question)
+    return bool(asks_analysis and refers_to_previous and not asks_image)
+
+
+def _short_wechat_text(content: str) -> str:
+    """移除表格和图表代码，保留适合微信显示的短解读。"""
+    content = re.sub(r"```[\s\S]*?```", "", str(content or ""))
+    lines = []
+    for line in content.splitlines():
+        line = line.strip()
+        if not line or "|" in line or re.fullmatch(r"[-:─* ]+", line):
+            continue
+        if re.match(r"^(?:#{1,6}\s|【.*(?:明细|数据|表格)】)", line):
+            continue
+        lines.append(line)
+        if len(lines) == 4:
+            break
+    result = "\n".join(lines)
+    if len(result) > 500:
+        result = result[:500].rsplit("。", 1)[0].rstrip("，； ") + "。"
+    return result
 
 
 def status() -> dict[str, Any]:
@@ -497,9 +525,12 @@ class WeChatBotClient:
                             on_tool_result=capture_image_artifact,
                         ), timeout=300
                     )
-                    sent_images, failed_images = await self._send_agent_result_images(
-                        user_id, image_artifacts
-                    )
+                    if _analysis_without_image_request(question):
+                        sent_images, failed_images = [], []
+                    else:
+                        sent_images, failed_images = await self._send_agent_result_images(
+                            user_id, image_artifacts
+                        )
                     saved_answer = str(result["answer"])
                     for artifact in image_artifacts:
                         context_text = str(artifact.get("context_text") or "").strip()
@@ -513,19 +544,18 @@ class WeChatBotClient:
                     )
             finally:
                 delete_login_session(service_token)
-            if sent_images and not failed_images:
-                image_names = "、".join(sent_images)
-                answer = f"{image_names}图片已发送，完整文字版已保存在本会话，可以继续追问。"
-            elif sent_images or failed_images:
+            answer = str(result["answer"])
+            # 附图或追问时复用本轮 Agent 回答，微信正文只保留简短解读。
+            if sent_images or _analysis_without_image_request(question):
+                answer = _short_wechat_text(answer) or "暂时无法生成简短分析。"
+            if failed_images:
                 delivery_note = "；".join(
                     part for part in (
                         f"已发送：{'、'.join(sent_images)}" if sent_images else "",
                         f"图片发送失败：{'、'.join(failed_images)}" if failed_images else "",
                     ) if part
                 )
-                answer = f"{result['answer']}\n\n图片发送情况：{delivery_note}。"
-            else:
-                answer = str(result["answer"])
+                answer += f"\n\n图片发送情况：{delivery_note}。"
             answer = format_wechat_answer(answer)
             await self._reply(req_id, stream_id, answer, True)
         except asyncio.CancelledError:

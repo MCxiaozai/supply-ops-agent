@@ -436,6 +436,7 @@ async def run_agent(
             # 单独生成日报或周报时直接展示业务层模板，避免模型改写表格或统计口径。
             if (
                 fixed_report_markdown
+                and response_channel != "wechat"
                 and not email_report_requested
                 and len(executed_steps) == 1
                 and executed_steps[0].get("tool") in {"get_daily_report", "get_weekly_report"}
